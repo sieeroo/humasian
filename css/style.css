@@ -7,10 +7,10 @@ h1{display:flex;justify-content:space-between;align-items:center;width:min(64.3v
 .l img{display:block;width:100%;animation:goyang 3s ease-in-out infinite;animation-delay:calc(2s + var(--i)*.18s)}
 @keyframes muncul{from{opacity:0;transform:scale(.2) translateY(30px)}to{opacity:1;transform:none}}
 @keyframes goyang{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4%) rotate(-3deg)}50%{transform:translateY(-16%) rotate(0)}75%{transform:translateY(-4%) rotate(3deg)}}
-.btn{display:inline-block;background:#66ffd0;color:inherit;text-decoration:none;font-size:clamp(1rem,1.15vw,1.4rem);letter-spacing:.65em;padding:1em 1.6em 1em 2.25em;border-radius:999px;box-shadow:0 6px 0 #35d9a8,0 14px 24px rgba(53,217,168,.35);transition:transform .2s,box-shadow .2s}
+.btn{display:inline-block;background:#ff84de;color:inherit;text-decoration:none;font-size:clamp(0.2rem,1.15vw,1.4rem);letter-spacing:.65em;padding:1em 1.6em 1em 2.25em;border-radius:999px;box-shadow:0 6px 0 #7b3f6b,0 14px 24px rgba(53,217,168,.35);transition:transform .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-4px) scale(1.05)}
 .btn:focus-visible{outline:3px solid #ff64d2;outline-offset:4px}
-.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #35d9a8}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #c364a9}
 .bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .page{position:relative}
 .bubble{position:absolute;bottom:-90px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.3) 60%,rgba(255,255,255,.1));animation:naik linear infinite}
