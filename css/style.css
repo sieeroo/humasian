@@ -1,0 +1,35 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:Montserrat,sans-serif;color:#2e0a57;
+  background:radial-gradient(ellipse 45% 48% at 50% 50%,#c8f1fd 0%,#e9ecfb 55%,#ffeafa 100%) fixed #ffeafa}
+.page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2rem;padding:1rem;text-align:center}
+h1{display:flex;justify-content:space-between;align-items:center;width:min(64.3vw,1235px)}
+.l{display:block;opacity:0;animation:muncul .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*.2s)}
+.l img{display:block;width:100%;animation:goyang 3s ease-in-out infinite;animation-delay:calc(2s + var(--i)*.18s)}
+@keyframes muncul{from{opacity:0;transform:scale(.2) translateY(30px)}to{opacity:1;transform:none}}
+@keyframes goyang{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-4%) rotate(-3deg)}50%{transform:translateY(-16%) rotate(0)}75%{transform:translateY(-4%) rotate(3deg)}}
+.btn{display:inline-block;background:#66ffd0;color:inherit;text-decoration:none;font-size:clamp(1rem,1.15vw,1.4rem);letter-spacing:.65em;padding:1em 1.6em 1em 2.25em;border-radius:999px;box-shadow:0 6px 0 #35d9a8,0 14px 24px rgba(53,217,168,.35);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-4px) scale(1.05)}
+.btn:focus-visible{outline:3px solid #ff64d2;outline-offset:4px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #35d9a8}
+.bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.page{position:relative}
+.bubble{position:absolute;bottom:-90px;border-radius:50%;border:1px solid #fff;background:radial-gradient(circle at 30% 30%,#fff,rgba(255,255,255,.3) 60%,rgba(255,255,255,.1));animation:naik linear infinite}
+@keyframes naik{to{transform:translate(var(--drift),-125vh)}}
+.sparkle{position:absolute;color:#fff;text-shadow:0 0 6px #ff64d2;animation:kelip ease-in-out infinite}
+@keyframes kelip{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.1) rotate(25deg)}}
+#flashback,#flashback:target ~ #home{display:none}
+#flashback:target{display:flex}
+@media (max-width:700px){h1{width:94vw}}
+#flashback:target{display:block;padding:3rem 1rem;background:#f4ecfd;animation:buka 1s ease-in-out}
+@keyframes buka{from{clip-path:circle(0 at 50% 60vh)}to{clip-path:circle(250vmax at 50% 60vh)}}
+h2{font-size:2.2rem}h3{margin:3.5rem 0 1.5rem;font-size:1.4rem}
+nav{margin-top:1.5rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+nav button{font:inherit;color:inherit;border:2px solid #ff64d2;background:#fff;border-radius:99px;padding:.5rem 1rem;cursor:pointer}
+section{max-width:900px;margin:0 auto 1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.kartu{background:#fff;border-radius:20px;padding:1rem;box-shadow:0 8px 20px rgba(120,80,180,.15);transition:transform .3s}
+.kartu:hover{transform:translateY(-6px) rotate(-1.5deg)}
+.foto{aspect-ratio:4/3;border-radius:12px;background:#d8f3fd center/cover;margin-bottom:.8rem}
+.kartu p{font-size:.85rem;line-height:1.6;margin-top:.4rem}
+#acara .kartu{max-width:520px;margin:0 auto 2rem}
+.btn{margin-top:1rem}
