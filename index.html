@@ -10,6 +10,7 @@
 <body>
 <div class="bg" id="bg" aria-hidden="true"></div>
 
+<!-- homepage -->
 <main class="page" id="home">
   <h1 aria-label="HUMASIAN">
 <span class="l" style="--i:0;width:8.02%"><img alt="" src="assets/huruf/1.png"></span>
@@ -23,3 +24,59 @@
   </h1>
   <a class="btn" href="#flashback">FLASHBACK</a>
 </main>
+
+<!-- flashback page -->
+ <main class="page" id="flashback">
+  <header>
+    <nav><button onclick="ke('profil')">People</button><button onclick="ke('kegiatan')">Our Activities</button><button onclick="ke('pesan')">Messages</button></nav>
+    <button class="kotak pil" id="buka">♫ Now Playing: <b class="judulLagu"></b></button>
+  </header>
+  <div class="layar" id="beranda">
+  <h2>Halo...<br><span id="nama"></span></h2>
+  <p class="sub">lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+  <p class="tahun"><em>✦</em> Humasian <span id="periode"></span> <em>✦</em></p>
+  <div class="kolase">
+    <figure class="pol p1"><div style="background-image:url('foto/hero1.jpg')"></div><figcaption>Akhirnya Finally Demis! 🤍</figcaption></figure><figure class="pol p2"><div style="background-image:url('foto/hero2.jpg')"></div><figcaption>Photobox</figcaption></figure><figure class="pol p3"><div style="background-image:url('foto/hero3.jpg')"></div><figcaption>Thank you, guys!</figcaption></figure>
+    <span class="tulis">We made it!</span><span class="note">100%<br>Demis</span><span class="h1a">💗</span><span class="h2a">⭐</span><span class="h3a">📌</span>
+    <span class="tape t1"></span><span class="tape t2"></span><span class="hati">❤️</span><span class="hati2">♡</span>
+    <span class="bintang b1">✦</span><span class="bintang b2">✦</span><span class="bintang b3">✦</span><span class="bintang b4">✩</span>
+    <svg class="panah" viewBox="0 0 100 70" aria-hidden="true"><path d="M95 65C90 25 65 5 10 18M22 6L8 19L24 27M70 22c-20 5-18 30-5 22s0-18 8-20" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>
+    <div class="film"><i style="background-image:url('foto/film1.jpg')"></i><i style="background-image:url('foto/film2.jpg')"></i><i style="background-image:url('foto/film3.jpg')"></i></div>
+  </div>
+  <div class="angka"><div class="kotak"><b id="bareng"></b>kita bareng</div><div class="kotak"><b id="proker"></b>kita kerjakan</div></div>
+  <button class="scroll" onclick="ke('profil')">Scroll to explore<br>↓</button>
+  </div>
+  <div class="kotak player"><button id="tutup" aria-label="Tutup pemutar">✕</button><span class="piring">💿</span><div>Now Playing:<b class="judulLagu"></b><button id="play" aria-label="Putar atau jeda">▶</button><input id="geser" type="range" value="0" max="100" aria-label="Posisi lagu"><small id="waktu">00:00</small></div></div>
+  <div class="kotak hitung">Sudah demis:<b id="hari"></b></div>
+  <audio id="lagu" src="assets/audio/lagu.mp3" loop preload="metadata"></audio>
+  <section id="profil">
+    <p class="starring">STARRING...</p>
+    <h2>The Cast of Humasian <span class="thn"></span></h2>
+    <p>Pemeran utama di balik setiap tawa, lelah, dan perjalanan bersama</p>
+    <div class="cast" id="orang"></div>
+    <p class="kredit">A Humasian <span class="thn"></span> Production • <span id="lama"></span> Days in the Making • Directed by Memories 🤍</p>
+  </section>
+  <section id="kegiatan"></section>
+  <section id="pesan">
+    <h2>✉️ MESSAGES &amp; MEMORIES ✨<br>Pesan &amp; Kesan · Humasian <span class="thn"></span></h2>
+    <p>Tinggalkan coretan, pesan, kesan, atau sekadar salam untuk perjalanan kita bersama.</p>
+    <div class="dua">
+      <div><h3>Drop a Note ✉️</h3><small>Tinggalkan Pesan</small>
+        <form id="form">
+          <h4>Tulis Pesan &amp; Kesanmu ✨</h4><small>Bagi cerita, terima kasih, atau salam perpisahan</small>
+          <label>Dari / Nama<input id="dari" required maxlength="30" placeholder="👩🏻 Ketik namamu..."></label>
+          <label>Pesan &amp; Kesan<textarea id="teks" required maxlength="220" rows="4" placeholder="Tulis pesan dan kesanmu di sini..."></textarea></label>
+          <div class="emoji"><button type="button">😊</button><button type="button">🤍</button><button type="button">🎉</button><button type="button">✨</button><button type="button">🥹</button></div>
+          <button class="kirim">➤ Kirim Pesan ✦</button>
+        </form></div>
+      <div><h3>The Memory Board</h3><small>Dinding Pesan &amp; Kesan</small><div id="papan"></div></div>
+    </div>
+  </section>
+  <a class="btn" href="#home">Kembali</a>
+</main>
+
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
