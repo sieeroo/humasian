@@ -52,7 +52,7 @@
   <section id="profil">
     <p class="starring">STARRING...</p>
     <h2>The Cast of Humasian <span class="thn"></span></h2>
-    <p>Kalau hidup diibaratkan sebuah film, mungkin pertemuan kita bisa jadi salah satu plot point terbaik di chapter kita masing-masing.</p>
+    <p>Kalau hidup diibaratkan sebuah film, mungkin pertemuan kita bisa jadi salah satu plot point di chapter kita masing-masing.</p>
     <div class="cast" id="orang"></div>
     <p class="kredit">A Humasian <span class="thn"></span> Production • <span id="lama"></span> Days in the Making • Directed by Memories 🤍</p>
   </section>
@@ -63,11 +63,11 @@
     <div class="dua">
       <div><h3>Drop a Note ✉️</h3><small>Tinggalkan Pesan</small>
         <form id="form">
-          <h4>Tulis Pesan &amp; Kesanmu ✨</h4><small>Bagi cerita, terima kasih, atau salam perpisahan</small>
-          <label>Dari / Nama<input id="dari" required maxlength="30" placeholder="👩🏻 Ketik namamu..."></label>
+          <h4>Tulis Pesan &amp; Kesanmu</h4><small>Bagi cerita, terima kasih, atau salam perpisahan</small>
+          <label>Dari / Nama<input id="dari" required maxlength="30" placeholder="Nama..."></label>
           <label>Pesan &amp; Kesan<textarea id="teks" required maxlength="220" rows="4" placeholder="Tulis pesan dan kesanmu di sini..."></textarea></label>
           <div class="emoji"><button type="button">😊</button><button type="button">🤍</button><button type="button">🎉</button><button type="button">✨</button><button type="button">🥹</button></div>
-          <button class="kirim">➤ Kirim Pesan ✦</button>
+          <button class="kirim">➤  Kirim Pesan</button>
         </form></div>
       <div><h3>The Memory Board</h3><small>Dinding Pesan &amp; Kesan</small><div id="papan"></div></div>
     </div>
@@ -78,5 +78,30 @@
 
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script>
+document.querySelector('#home a[href="#flashback"]').addEventListener('click', e => {
+  e.preventDefault();
+  if (document.querySelector('.splash')) return;
+
+  const KELUAR = 7800;   // kapan logo keluar (milidetik), sesuaikan dengan bit lagu
+
+  const splash = document.createElement('div');
+  splash.className = 'splash';
+  splash.style.setProperty('--keluar', KELUAR + 'ms');
+  splash.innerHTML =
+    '<div class="sinar"></div><div class="kilat"></div>' +
+    [0.8].map(d => `<div class="ring" style="animation-delay:${d}s"></div>`).join('') +
+    Array.from({ length: 24 }, (_, i) =>
+      `<div class="bara" style="--s:${i * 15}deg;animation-delay:${(i % 4) * 0.08}s"></div>`).join('') +
+    '<img src="assets/gambar/logo.png" alt="Logo Humas">';
+  document.body.appendChild(splash);
+
+  setTimeout(() => {
+    location.hash = 'flashback';
+    splash.classList.add('pergi');
+  }, KELUAR);
+  setTimeout(() => splash.remove(), KELUAR + 1300);
+});
+</script>
 </body>
 </html>
