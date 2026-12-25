@@ -7,12 +7,12 @@ const TANGGAL_DEMIS='2026-12-20';
 const JUDUL_LAGU='Memori Baik - Sheila On 7';
 
 const ORANG=[
-  {foto:'foto/lena.jpg',nama:'Lena',as:'lenuy',ultah:'16 Juni'},
-  {foto:'foto/rangga.jpg',nama:'Rangga',as:'rangguy',ultah:'8 Agustus'},
+  {foto:'foto/yura.jpg',nama:'Yura',as:'aruy',ultah:'26 Mei'},
   {foto:'foto/cera.jpg',nama:'Cera',as:'cerur',ultah:'14 Juni'},
+  {foto:'foto/lena.jpg',nama:'Lena',as:'lenuy',ultah:'16 Juni'},
   {foto:'foto/hilma.jpg',nama:'Hilma',as:'hilmaw',ultah:'30 Juli'},
-  {foto:'foto/lucy.jpg',nama:'Lucy',as:'dora',ultah:'7 November'},
-  {foto:'foto/yura.jpg',nama:'Yura',as:'aruy',ultah:'26 Mei'}
+  {foto:'foto/rangga.jpg',nama:'Rangga',as:'rangguy',ultah:'8 Agustus'},
+  {foto:'foto/lucy.jpg',nama:'Lucy',as:'dora',ultah:'7 November'}
 ];
 const ACARA=[
   {foto:'foto/kegiatan1.jpg',judul:'Kunjungan Internal',isi:'--.'},
