@@ -174,3 +174,74 @@ header nav button.aktif{background:#ece2ff}
 @media(max-width:1000px){#flashback header{position:sticky;top:.5rem}.pil{display:none}}
 @media(max-width:600px){.ultah{flex-basis:44%}}
 
+/* ===== JEDA LOGO ===== */
+#flashback:target { animation: none; }
+.splash { position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background: radial-gradient(circle, #fff8ec, #ffeafa 45%, #c8f1fd);
+  animation: latar-masuk .4s ease both; }
+.splash.pergi { animation: latar-pergi .8s ease-in forwards; }
+.splash > * { position: absolute; inset: 0; margin: auto; }
+
+.splash img { z-index: 2; width: min(70vw, 420px); height: auto;
+  animation:
+    logo-masuk 1.2s .7s cubic-bezier(.2, 1.3, .35, 1) both,
+    ambang 2.2s 1.9s ease-in-out infinite,
+    logo-keluar .8s var(--keluar) cubic-bezier(.6, 0, .8, .4) forwards; }
+
+.sinar { width: 90vmin; height: 90vmin; border-radius: 50%;
+  background: repeating-conic-gradient(#fbc02d55 0 8deg, transparent 8deg 24deg);
+  -webkit-mask: radial-gradient(#000 20%, transparent 70%);
+          mask: radial-gradient(#000 20%, transparent 70%);
+  animation: sinar-muncul 1s .8s both, putar 18s linear infinite; }
+
+.kilat { width: 200px; height: 200px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(#fff 30%, #fbc02d88, transparent 70%);
+  animation: kilat .9s .65s ease-out; }
+
+.ring { width: 300px; height: 300px; border-radius: 50%; opacity: 0;
+  border: 3px solid #f27a45; animation: gelombang 1.4s ease-out; }
+
+.bara { width: 12px; height: 12px; border-radius: 50%;
+  background: #fbc02d; box-shadow: 0 0 14px 4px #f2594b99;
+  animation: tersedot 1s cubic-bezier(.6, 0, .9, .5) both; }
+
+@keyframes latar-masuk  { from { opacity: 0; } }
+@keyframes latar-pergi  { to { opacity: 0; } }
+@keyframes tersedot     { from { opacity: 0; transform: rotate(var(--s)) translateX(60vmax); }
+                          30% { opacity: 1; }
+                          to { opacity: 0; transform: rotate(calc(var(--s) + 220deg)) translateX(0); } }
+@keyframes kilat        { from { opacity: 1; scale: 0; } to { opacity: 0; scale: 6; } }
+@keyframes logo-masuk   { from { opacity: 0; scale: 0; rotate: -540deg; } }
+@keyframes gelombang    { from { opacity: .9; scale: .3; } to { opacity: 0; scale: 3.5; } }
+@keyframes sinar-muncul { from { opacity: 0; scale: .2; } }
+@keyframes putar        { to { rotate: 360deg; } }
+@keyframes ambang       { 50% { translate: 0 -18px; } }
+@keyframes logo-keluar  { 25% { scale: .82; } to { scale: 9; opacity: 0; } }
+
+/* ===== JEDA LOGO: tanpa sinar + keluar baru ===== */
+.sinar { display: none; }
+
+.splash { background: none; }
+.splash::before {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle, #fff8ec, #ffeafa 45%, #c8f1fd);
+}
+.splash.pergi { animation: none; }
+.splash.pergi::before {
+  -webkit-mask: radial-gradient(circle, transparent var(--lubang), #000 calc(var(--lubang) + 15%));
+          mask: radial-gradient(circle, transparent var(--lubang), #000 calc(var(--lubang) + 15%));
+  animation: buka-lubang 1.2s .1s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+@property --lubang { syntax: "<percentage>"; inherits: false; initial-value: -15%; }
+@keyframes buka-lubang { to { --lubang: 100%; } }
+
+.splash img {
+  animation:
+    logo-masuk 1.2s .7s cubic-bezier(.2, 1.3, .35, 1) both,
+    ambang 2.2s 1.9s ease-in-out infinite,
+    logo-keluar 1.3s var(--keluar) cubic-bezier(.65, 0, .35, 1) forwards;
+}
+@keyframes logo-keluar {
+  35%  { scale: .8; rotate: -30deg; opacity: 1; }
+  100% { scale: 6;  rotate: 180deg; opacity: 0; }
+}
