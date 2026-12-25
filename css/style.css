@@ -151,3 +151,26 @@ body:has(#flashback:target) .bg{display:none}
 
 .layar .kolase { margin-top: 3vh; margin-bottom: 8vh; }
 
+/* people */
+#flashback header{position:fixed;top:1rem;left:1rem;right:1rem;z-index:10;pointer-events:none}
+header nav,.pil{pointer-events:auto}
+header nav button.aktif{background:#ece2ff}
+.layar{padding-top:4.5rem}
+#profil{max-width:1400px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6rem 0}
+#flashback #profil h2{margin:.3rem 0 .8rem}
+.starring{letter-spacing:.2em;color:#667}
+.cast{display:flex;flex-wrap:wrap;justify-content:center;gap:1.4rem;width:100%;margin:2.5rem 0}
+.ultah{flex:0 1 200px;display:flex;flex-direction:column;background:#fbf5e7;border:1px solid #e6dac0;border-radius:16px;padding:.8rem .8rem .6rem;box-shadow:0 8px 20px #7850b422;position:relative;transition:transform .3s}
+.ultah:hover{transform:translateY(-10px) rotate(-2deg)}
+.ultah::before{content:"";position:absolute;width:70px;height:20px;background:#e3cd9eaa;top:4px;right:-12px;rotate:35deg;z-index:2}
+.ultah:nth-child(odd)::before{right:auto;left:-12px;rotate:-35deg;background:repeating-linear-gradient(90deg,#8b6a4ecc 0 6px,#e8d6b8cc 6px 10px)}
+.muka{aspect-ratio:3/4;border-radius:8px;background:#d9d0f5 center/cover;position:relative;margin-bottom:1rem}
+.stiker{position:absolute;bottom:-1rem;font-size:2.2rem}.kiri{left:-.4rem}.kanan{right:-.4rem}
+.ultah h4{font-size:1.4rem;text-transform:uppercase}
+.ultah p{font-size:.8rem;margin:.4rem 0 .8rem;color:#556}
+.ultah footer{margin-top:auto;border-top:1px solid #ddd0b5;padding-top:.4rem;display:flex;justify-content:space-between;font-size:.58rem;color:#667}
+.kredit{font-size:.9rem;color:#667}
+.ringkas .player #play,.ringkas .player input,.ringkas .player small{display:none}
+@media(max-width:1000px){#flashback header{position:sticky;top:.5rem}.pil{display:none}}
+@media(max-width:600px){.ultah{flex-basis:44%}}
+
